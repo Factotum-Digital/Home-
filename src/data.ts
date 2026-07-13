@@ -7,7 +7,7 @@ export const HARDWARE_OPTIONS: HardwareOption[] = [
     cpu: "Intel Core i5-6500T (4 Cores / 4 Threads, 2.5 GHz, 35W TDP)",
     ram: "8 GB DDR4 (Expandible a 32 GB)",
     storage: "256 GB NVMe SSD",
-    basePrice: ,
+    basePrice: 0,
     description: "La reina indiscutible de los Home Labs económicos. Es una PC x86 real de bajo consumo, extremadamente silenciosa, compacta y con gran capacidad de expansión para RAM y almacenamiento adicional.",
     pros: [
       "Arquitectura x86 (100% de compatibilidad con Docker y Proxmox)",
@@ -31,7 +31,7 @@ export const HARDWARE_OPTIONS: HardwareOption[] = [
     cpu: "Broadcom BCM2711 ARM Cortex-A72 (4 Cores, 1.5 GHz)",
     ram: "4 GB LPDDR4 (No expandible)",
     storage: "Requiere MicroSD (64GB incluida en kit)",
-    basePrice: ,
+    basePrice: 0,
     description: "La placa SBC de referencia mundial. Perfecta para quienes buscan el menor consumo eléctrico posible y un tamaño minúsculo, aunque con limitaciones de expansión y compatibilidad debido a su arquitectura ARM.",
     pros: [
       "Consumo eléctrico insignificante (~3W - 5W)",
@@ -56,7 +56,7 @@ export const HARDWARE_OPTIONS: HardwareOption[] = [
     cpu: "Intel Core i5-6500 (4 Cores / 4 Threads, 3.2 GHz, 65W TDP)",
     ram: "8 GB DDR4 (Expandible a 64 GB)",
     storage: "500 GB HDD 7200 RPM",
-    basePrice: ,
+    basePrice: 0,
     description: "Una computadora de escritorio empresarial en formato de chasis pequeño (Small Form Factor). Es más grande y consume un poco más de energía que la Mini PC, pero ofrece ranuras PCIe completas para tarjetas de red y múltiples bahías de discos de 3.5\".",
     pros: [
       "Múltiples bahías SATA internas para armar un NAS barato",
