@@ -1,6 +1,6 @@
 {
-  "name": "Guía de Home Lab de $100",
-  "description": "Guía interactiva, planificador y calculadora de presupuesto para montar tu primer Home Lab con una PC de $100.",
+  "name": "Guía de Home Lab",
+  "description": "Guía interactiva, planificador y calculadora de presupuesto para montar tu primer Home Lab con una PC de $0.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": ["HOMELABFREE"]
 }

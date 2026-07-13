@@ -17,7 +17,7 @@ let ai: GoogleGenAI | null = null;
 function getGeminiClient(): GoogleGenAI {
   if (!ai) {
     const key = process.env.GEMINI_API_KEY;
-    if (!key || key === "MY_GEMINI_API_KEY") {
+    if (!key || key === "AIzaSyBkEwa4kQVwZFMr-oLkLHrfZBVFy8s0Djg") {
       throw new Error("GEMINI_API_KEY_MISSING");
     }
     ai = new GoogleGenAI({

@@ -318,96 +318,99 @@ export default function App() {
   }, [completedSteps]);
 
   return (
-    <div className="min-h-screen bg-[#f8f7f4] text-[#1a1a1a] font-sans flex flex-col antialiased selection:bg-[#2d5a27] selection:text-white">
-      {/* Editorial Header */}
-      <header className="py-8 px-6 md:px-12 lg:px-16 border-b border-[rgba(26,26,26,0.08)] grid grid-cols-1 md:grid-cols-3 items-end gap-6 bg-[#f8f7f4]">
+    <div className="min-h-screen bg-canvas text-ink font-sans flex flex-col antialiased selection:bg-secondary selection:text-white">
+      {/* Organic Prestige Style Top Header */}
+      <header className="py-6 px-6 md:px-12 lg:px-16 border-b border-muted-soft grid grid-cols-1 md:grid-cols-3 items-center gap-6 bg-white shadow-organic relative">
         <div className="md:col-span-2">
-          <div className="font-mono text-[10px] tracking-widest text-[rgba(26,26,26,0.6)] uppercase mb-2">
-            [01] Manual de Hardware v1.2.0 • Presupuesto: $100 USD
+          <div className="text-[10px] tracking-widest text-muted uppercase mb-2 font-bold flex items-center gap-2">
+            <span className="w-2 h-2 bg-primary rounded-full inline-block animate-pulse" />
+            <span>[01] MANUAL DE HARDWARE V1.2.0 • PRESUPUESTO: $0 USD</span>
           </div>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1a1a1a] leading-none">
-            Guía de Home Lab de $100
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0d0f0d] uppercase leading-tight">
+            Guía de Home Lab Free
           </h1>
-          <p className="text-xs sm:text-sm text-[rgba(26,26,26,0.6)] mt-3 max-w-2xl font-serif italic">
-            "El arte de la soberanía digital en el hogar." Planifica componentes reales, simula tu rendimiento en Proxmox, sigue la guía paso a paso y consulta con el Consultor Inteligente.
+          <p className="text-xs sm:text-sm text-muted mt-2 max-w-2xl font-medium">
+            Planifica componentes reales, simula tu rendimiento en Proxmox, sigue la guía paso a paso y consulta con el Consultor Inteligente en tiempo real.
           </p>
         </div>
-        <div className="flex justify-start md:justify-end gap-8 font-mono text-xs border-t md:border-t-0 pt-4 md:pt-0 border-[rgba(26,26,26,0.08)]">
-          <div>
-            <div className="text-[10px] tracking-wider text-[rgba(26,26,26,0.6)] uppercase">Potencia</div>
-            <div className="font-semibold text-sm mt-0.5">{selectedBaseId === "raspberry-pi-4" ? "~4W" : "~8W"}</div>
+        <div className="flex justify-start md:justify-end gap-4 text-xs border-t md:border-t-0 pt-4 md:pt-0 border-muted-soft">
+          <div className="bg-white border border-muted-soft px-4 py-3 rounded-lg shadow-organic hover:shadow-organic-hover transition-all">
+            <div className="text-[9px] tracking-wider text-muted uppercase font-bold">POTENCIA</div>
+            <div className="font-extrabold text-sm mt-0.5 text-[#e07324]">{selectedBaseId === "raspberry-pi-4" ? "~4W" : "~8W"}</div>
           </div>
-          <div>
-            <div className="text-[10px] tracking-wider text-[rgba(26,26,26,0.6)] uppercase">Ahorro</div>
-            <div className="font-semibold text-[#2d5a27] text-sm mt-0.5 font-bold">+${simMetrics.monthlySavings}/mes</div>
+          <div className="bg-primary/5 border border-primary/10 px-4 py-3 rounded-lg shadow-organic hover:shadow-organic-hover transition-all">
+            <div className="text-[9px] tracking-wider text-primary uppercase font-bold">AHORRO</div>
+            <div className="font-extrabold text-primary text-sm mt-0.5">+${simMetrics.monthlySavings}/mes</div>
           </div>
-          <div>
-            <div className="text-[10px] tracking-wider text-[rgba(26,26,26,0.6)] uppercase">Estado</div>
-            <div className="font-semibold text-sm mt-0.5 flex items-center gap-1.5 text-[#2d5a27]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2d5a27] animate-pulse" />
+          <div className="bg-secondary/5 border border-secondary/15 px-4 py-3 rounded-lg shadow-organic hover:shadow-organic-hover transition-all">
+            <div className="text-[9px] tracking-wider text-secondary uppercase font-bold">ESTADO</div>
+            <div className="font-extrabold text-[#ed0909] text-sm mt-0.5 flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#ed0909] animate-pulse" />
               ONLINE
             </div>
           </div>
         </div>
       </header>
 
-      {/* Main Grid Layout - Editorial Columns */}
-      <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0 bg-[#f8f7f4]">
+      {/* Main Grid Layout - Organic Prestige design */}
+      <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0 bg-canvas">
         
         {/* Navigation Column (Col 1: 2 cols width) */}
-        <nav className="col-span-12 lg:col-span-2 border-b lg:border-b-0 lg:border-r border-[rgba(26,26,26,0.08)] p-6 flex flex-col gap-6">
-          <div className="font-mono text-[10px] tracking-widest text-[rgba(26,26,26,0.6)] uppercase">Fases del Proyecto</div>
-          <div className="flex flex-row lg:flex-col overflow-x-auto lg:overflow-visible gap-4 lg:gap-5 pb-2 lg:pb-0">
+        <nav className="col-span-12 lg:col-span-2 border-b lg:border-b-0 lg:border-r border-muted-soft p-6 flex flex-col gap-6 bg-canvas/40">
+          <div className="text-[10px] tracking-widest text-primary uppercase font-bold">FASES DEL PROYECTO</div>
+          <div className="flex flex-row lg:flex-col overflow-x-auto lg:overflow-visible gap-3 pb-2 lg:pb-0">
             <button
               onClick={() => setActiveTab("hardware")}
-              className={`whitespace-nowrap text-left text-xs uppercase tracking-wider transition-all cursor-pointer ${
+              className={`whitespace-nowrap text-left text-xs uppercase tracking-wider font-bold py-3 px-4 transition-all cursor-pointer rounded-lg border ${
                 activeTab === "hardware"
-                  ? "text-[#2d5a27] font-bold underline underline-offset-4 decoration-2"
-                  : "text-[rgba(26,26,26,0.6)] hover:text-[#1a1a1a]"
+                  ? "bg-[#491a00] text-white border-[#491a00] shadow-organic"
+                  : "bg-white/70 text-ink border-muted-soft/40 hover:bg-white hover:border-muted shadow-sm hover:translate-y-[-1px]"
               }`}
             >
               01 Hardware y Presupuesto
             </button>
             <button
               onClick={() => setActiveTab("guia")}
-              className={`whitespace-nowrap text-left text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`whitespace-nowrap text-left text-xs uppercase tracking-wider font-bold py-3 px-4 transition-all cursor-pointer rounded-lg border flex items-center justify-between gap-1.5 ${
                 activeTab === "guia"
-                  ? "text-[#2d5a27] font-bold underline underline-offset-4 decoration-2"
-                  : "text-[rgba(26,26,26,0.6)] hover:text-[#1a1a1a]"
+                  ? "bg-primary text-white border-primary shadow-organic"
+                  : "bg-white/70 text-ink border-muted-soft/40 hover:bg-white hover:border-muted shadow-sm hover:translate-y-[-1px]"
               }`}
             >
-              02 Guía Paso a Paso
+              <span>02 Guía Paso a Paso</span>
               {guideProgressPercent > 0 && (
-                <span className="px-1.5 py-0.5 text-[8px] font-bold font-mono bg-[#2d5a27]/10 text-[#2d5a27] border border-[#2d5a27]/20 rounded">
+                <span className={`px-2 py-0.5 text-[9px] font-bold rounded-full ${
+                  activeTab === "guia" ? "bg-white text-primary" : "bg-secondary/15 text-secondary border border-secondary/20"
+                }`}>
                   {guideProgressPercent}%
                 </span>
               )}
             </button>
             <button
               onClick={() => setActiveTab("simulador")}
-              className={`whitespace-nowrap text-left text-xs uppercase tracking-wider transition-all cursor-pointer ${
+              className={`whitespace-nowrap text-left text-xs uppercase tracking-wider font-bold py-3 px-4 transition-all cursor-pointer rounded-lg border ${
                 activeTab === "simulador"
-                  ? "text-[#2d5a27] font-bold underline underline-offset-4 decoration-2"
-                  : "text-[rgba(26,26,26,0.6)] hover:text-[#1a1a1a]"
+                  ? "bg-primary text-white border-primary shadow-organic"
+                  : "bg-white/70 text-ink border-muted-soft/40 hover:bg-white hover:border-muted shadow-sm hover:translate-y-[-1px]"
               }`}
             >
               03 Laboratorio Virtual
             </button>
             <button
               onClick={() => setActiveTab("chat")}
-              className={`whitespace-nowrap text-left text-xs uppercase tracking-wider transition-all cursor-pointer ${
+              className={`whitespace-nowrap text-left text-xs uppercase tracking-wider font-bold py-3 px-4 transition-all cursor-pointer rounded-lg border ${
                 activeTab === "chat"
-                  ? "text-[#2d5a27] font-bold underline underline-offset-4 decoration-2"
-                  : "text-[rgba(26,26,26,0.6)] hover:text-[#1a1a1a]"
+                  ? "bg-primary text-white border-primary shadow-organic"
+                  : "bg-white/70 text-ink border-muted-soft/40 hover:bg-white hover:border-muted shadow-sm hover:translate-y-[-1px]"
               }`}
             >
               04 Consultor de IA
             </button>
           </div>
         </nav>
-
+ 
         {/* Content & Sidebar Wrapper: Cols 10 of 12 */}
-        <div className="col-span-12 lg:col-span-10 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[rgba(26,26,26,0.08)]">
+        <div className="col-span-12 lg:col-span-10 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-muted-soft">
           
           <AnimatePresence mode="wait">
             {/* TAB 1: HARDWARE & BUDGET PLANNER */}
@@ -419,40 +422,46 @@ export default function App() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="md:col-span-2 p-6 md:p-8 overflow-y-auto max-h-[85vh] flex flex-col gap-6"
+                  className="md:col-span-2 p-6 md:p-8 overflow-y-auto max-h-[85vh] flex flex-col gap-8 bg-canvas"
                 >
-                  <div className="font-mono text-[10px] tracking-widest text-[rgba(26,26,26,0.6)] uppercase">
-                    Fase 01: Hardware de Entrada
+                  <div className="text-[10px] tracking-widest text-muted uppercase font-bold">
+                    FASE 01: HARDWARE DE ENTRADA
                   </div>
-                  
+
                   {/* Step 1: Base Machine Selection */}
                   <div>
-                    <h2 className="font-serif text-2xl font-semibold text-[#1a1a1a]">
-                      Paso 1: Elige tu Computadora Base
+                    <h2 className="text-xl font-bold text-[#0b0b0b] uppercase tracking-tight">
+                      Paso 1: Elige tu computadora base
                     </h2>
-                    <p className="text-xs text-[rgba(26,26,26,0.6)] mt-1">
-                      El cerebro de tu Home Lab. Busca estos modelos usados o reacondicionados en eBay, Amazon o Facebook Marketplace.
+                    <p className="text-xs text-muted mt-1.5 font-medium leading-relaxed">
+                      El cerebro de tu Home Lab. Busca estos modelos de bajo costo en plataformas de segunda mano.
                     </p>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
                       {HARDWARE_OPTIONS.map(hw => {
                         const isSelected = selectedBaseId === hw.id;
                         return (
                           <button
                             key={hw.id}
                             onClick={() => setSelectedBaseId(hw.id)}
-                            className={`flex flex-col text-left p-5 border transition-all relative ${
+                            className={`flex flex-col text-left p-5 border transition-all relative rounded-lg cursor-pointer ${
                               isSelected
-                                ? "bg-white border-[#2d5a27] ring-1 ring-[#2d5a27]/20"
-                                : "bg-white/50 border-[rgba(26,26,26,0.08)] hover:border-[rgba(26,26,26,0.6)] hover:bg-white"
+                                ? "bg-primary/5 border-primary shadow-organic ring-1 ring-primary"
+                                : "bg-white border-muted-soft/40 shadow-organic hover:border-muted hover:shadow-organic-hover hover:translate-y-[-1px]"
                             }`}
                           >
                             {isSelected && (
-                              <span className="absolute top-4 right-4 text-[#2d5a27] font-mono text-xs font-bold">[V]</span>
+                              <span className="absolute top-4 right-4 text-secondary font-bold text-xs">✓ SELECCIONADO</span>
                             )}
-                            <span className="text-2xl font-mono font-bold text-[#2d5a27]">${hw.basePrice}</span>
-                            <span className="font-serif font-semibold text-sm text-[#1a1a1a] mt-3 leading-tight block">{hw.name}</span>
-                            <span className="text-[10px] text-[rgba(26,26,26,0.6)] mt-2 font-mono flex items-center gap-1">
+                            <span className={`text-2xl font-bold ${
+                              hw.id === "hp-elitedesk" 
+                                ? "text-[#1d1f1d]" 
+                                : hw.id === "raspberry-pi-4" 
+                                  ? "text-[#101110]" 
+                                  : "text-[#131413]"
+                            }`}>${hw.basePrice}</span>
+                            <span className="font-bold text-xs uppercase text-ink mt-3 leading-tight block">{hw.name}</span>
+                            <span className="text-[10px] text-muted mt-2 flex items-center gap-1 font-medium">
                               {hw.cpu.split("(")[0]}
                             </span>
                           </button>
@@ -461,56 +470,57 @@ export default function App() {
                     </div>
 
                     {/* Specifications box */}
-                    <div className="mt-6 p-5 bg-[#fffef2] border border-[rgba(26,26,26,0.08)]">
-                      <div className="font-mono text-[9px] tracking-widest text-[rgba(26,26,26,0.6)] uppercase">
-                        Especificaciones de Referencia
+                    <div className="mt-8 p-6 bg-white border border-muted-soft/40 rounded-xl shadow-organic">
+                      <div className="text-[10px] tracking-widest text-muted uppercase font-bold mb-3">
+                        ESPECIFICACIONES DE REFERENCIA
                       </div>
-                      <p className="text-sm text-[#1a1a1a] mt-2 font-serif leading-relaxed italic">
+                      <p className="text-xs mt-2 leading-relaxed text-ink font-medium">
                         {selectedBase.description}
                       </p>
 
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-5 pt-5 border-t border-[rgba(26,26,26,0.08)]">
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-muted-soft/30">
                         <div>
-                          <div className="font-mono text-[9px] text-[rgba(26,26,26,0.6)] uppercase">Arquitectura</div>
-                          <div className="text-xs font-semibold text-[#1a1a1a] mt-0.5">{selectedBase.cpu}</div>
+                          <div className="text-[9px] text-muted uppercase font-bold">ARQUITECTURA</div>
+                          <div className="text-xs font-bold text-[#2b2b42] mt-0.5">{selectedBase.cpu}</div>
+                        </div>
+                        <div className="text-[#2323b6]">
+                          <div className="text-[9px] text-muted uppercase font-bold">MEMORIA BASE</div>
+                          <div className="text-xs font-bold text-[#2b2b42] mt-0.5">{selectedBase.ram}</div>
                         </div>
                         <div>
-                          <div className="font-mono text-[9px] text-[rgba(26,26,26,0.6)] uppercase">Memoria Base</div>
-                          <div className="text-xs font-semibold text-[#1a1a1a] mt-0.5">{selectedBase.ram}</div>
+                          <div className="text-[9px] text-muted uppercase font-bold">ALMACENAMIENTO</div>
+                          <div className="text-xs font-bold text-[#2b2b42] mt-0.5">{selectedBase.storage}</div>
                         </div>
                         <div>
-                          <div className="font-mono text-[9px] text-[rgba(26,26,26,0.6)] uppercase">Almacenamiento</div>
-                          <div className="text-xs font-semibold text-[#1a1a1a] mt-0.5">{selectedBase.storage}</div>
-                        </div>
-                        <div>
-                          <div className="font-mono text-[9px] text-[rgba(26,26,26,0.6)] uppercase">Expansión</div>
-                          <div className="text-xs font-semibold text-[#2d5a27] mt-0.5">{selectedBase.specs.expandability}</div>
+                          <div className="text-[9px] text-muted uppercase font-bold">EXPANSIÓN</div>
+                          <div className="text-xs font-bold text-[#2b2b42] mt-0.5">{selectedBase.specs.expandability}</div>
                         </div>
                       </div>
-
+                    </div>
+ 
                       {/* Pros & Cons */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-5 pt-5 border-t border-[rgba(26,26,26,0.08)] text-xs">
-                        <div>
-                          <div className="font-mono text-[9px] tracking-wider text-[#2d5a27] uppercase font-semibold mb-2 flex items-center gap-1">
-                            <span>[+] Pros</span>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 pt-6 border-t border-muted-soft/30 text-xs">
+                        <div className="bg-primary/5 p-4 rounded-lg border border-primary/10">
+                          <div className="text-[10px] tracking-wider text-primary uppercase font-bold mb-3 flex items-center gap-1">
+                            <span>[+] VENTAJAS</span>
                           </div>
-                          <ul className="space-y-1 text-[rgba(26,26,26,0.6)] font-serif italic">
+                          <ul className="space-y-2 text-ink font-medium">
                             {selectedBase.pros.map((pro, idx) => (
-                              <li key={idx} className="flex items-start gap-1">
-                                <span className="text-[#2d5a27] font-mono font-bold">+</span>
+                              <li key={idx} className="flex items-start gap-2">
+                                <span className="text-secondary font-bold">✦</span>
                                 <span>{pro}</span>
                               </li>
                             ))}
                           </ul>
                         </div>
-                        <div>
-                          <div className="font-mono text-[9px] tracking-wider text-red-700 uppercase font-semibold mb-2 flex items-center gap-1">
-                            <span>[-] Contras</span>
+                        <div className="bg-error/5 p-4 rounded-lg border border-error/10">
+                          <div className="text-[10px] tracking-wider text-error uppercase font-bold mb-3 flex items-center gap-1">
+                            <span>[-] LIMITACIONES</span>
                           </div>
-                          <ul className="space-y-1 text-[rgba(26,26,26,0.6)] font-serif italic">
+                          <ul className="space-y-2 text-ink font-medium">
                             {selectedBase.cons.map((con, idx) => (
-                              <li key={idx} className="flex items-start gap-1">
-                                <span className="text-red-700 font-mono font-bold">-</span>
+                              <li key={idx} className="flex items-start gap-2">
+                                <span className="text-error font-bold">✕</span>
                                 <span>{con}</span>
                               </li>
                             ))}
@@ -518,44 +528,45 @@ export default function App() {
                         </div>
                       </div>
                     </div>
-                  </div>
 
                   {/* Step 2: Crucial Upgrades */}
                   <div className="mt-2">
-                    <h2 className="font-serif text-2xl font-semibold text-[#1a1a1a]">
+                    <h2 className="text-xl font-bold text-primary uppercase tracking-tight">
                       Paso 2: Crucial Upgrades
                     </h2>
-                    <p className="text-xs text-[rgba(26,26,26,0.6)] mt-1">
+                    <p className="text-xs text-muted mt-1.5 font-medium leading-relaxed">
                       Añade mejoras opcionales de memoria o almacenamiento compatibles para habilitar múltiples laboratorios.
                     </p>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+ 
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
                       {compatibleUpgrades.map(upgrade => {
                         const isSelected = selectedUpgradeIds.includes(upgrade.id);
                         return (
                           <div
                             key={upgrade.id}
                             onClick={() => handleUpgradeToggle(upgrade.id)}
-                            className={`p-4 border cursor-pointer transition-all flex justify-between items-start gap-3 ${
+                            className={`p-4 border cursor-pointer transition-all flex justify-between items-start gap-3 rounded-lg ${
                               isSelected
-                                ? "bg-[#fffef2] border-[#2d5a27] ring-1 ring-[#2d5a27]/10"
-                                : "bg-white/60 border-[rgba(26,26,26,0.08)] hover:border-[rgba(26,26,26,0.6)] hover:bg-white"
+                                ? "bg-primary/5 border-primary shadow-organic"
+                                : "bg-white border-muted-soft/40 shadow-organic hover:border-muted hover:shadow-organic-hover hover:translate-y-[-1px]"
                             }`}
                           >
                             <div className="flex-1">
                               <div className="flex items-center gap-2">
-                                <span className="font-mono text-[8px] uppercase px-1.5 py-0.5 bg-neutral-900/5 border border-neutral-900/10 text-neutral-900/70">
+                                <span className="text-[8px] uppercase px-2 py-0.5 bg-primary/10 text-primary rounded-full font-bold tracking-wider">
                                   {upgrade.category}
                                 </span>
-                                <h3 className="font-serif font-bold text-xs text-[#1a1a1a]">{upgrade.name}</h3>
+                                <h3 className="font-bold text-xs text-ink uppercase">{upgrade.name}</h3>
                               </div>
-                              <p className="text-[11px] text-[rgba(26,26,26,0.6)] mt-1 font-serif italic leading-snug">{upgrade.description}</p>
+                              <p className="text-[10px] text-muted mt-2 leading-relaxed font-medium">{upgrade.description}</p>
                             </div>
                             
                             <div className="text-right flex flex-col items-end flex-shrink-0 gap-2">
-                              <span className="font-mono text-sm font-bold text-[#2d5a27]">+${upgrade.price}</span>
-                              <span className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded ${
-                                isSelected ? "bg-[#2d5a27] text-white" : "bg-[rgba(26,26,26,0.08)] text-neutral-400"
+                              <span className="text-sm font-bold text-primary">+${upgrade.price}</span>
+                              <span className={`text-[10px] font-bold px-2.5 py-0.5 border rounded-full transition-all ${
+                                isSelected 
+                                  ? "bg-secondary text-white border-secondary" 
+                                  : "bg-surface-soft text-muted border-muted-soft/40"
                               }`}>
                                 {isSelected ? "SI" : "NO"}
                               </span>
@@ -565,7 +576,6 @@ export default function App() {
                       })}
                     </div>
                   </div>
-
                 </motion.div>
 
                 {/* Right Column (1 col width: Budget Panel) */}
@@ -574,76 +584,79 @@ export default function App() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="bg-white p-6 md:p-8 flex flex-col gap-6"
+                  className="bg-canvas p-6 md:p-8 flex flex-col gap-6"
                 >
-                  <div className="font-mono text-[10px] tracking-widest text-[rgba(26,26,26,0.6)] uppercase">
-                    Presupuesto del Proyecto
-                  </div>
-
-                  <div className="my-2">
-                    <div className="flex items-baseline gap-1 text-[#1a1a1a]">
-                      <span className="font-serif text-3xl font-light">$</span>
-                      <span className="text-5xl lg:text-6xl font-mono font-bold tracking-tight">{totalCost}</span>
-                      <span className="font-mono text-xs text-[rgba(26,26,26,0.6)] ml-2">USD</span>
+                  <div className="bg-white border border-muted-soft/40 p-6 rounded-xl shadow-organic flex flex-col gap-6">
+                    <div className="text-[10px] tracking-widest text-muted uppercase font-bold">
+                      PRESUPUESTO DEL PROYECTO
                     </div>
-                    <div className="font-mono text-[10px] text-[rgba(26,26,26,0.6)] uppercase mt-1">
-                      De un total de $100 USD recomendados
-                    </div>
-                  </div>
 
-                  {/* Tiny progress bar */}
-                  <div className="relative h-[2px] bg-[rgba(26,26,26,0.08)] w-full">
-                    <div 
-                      className="absolute h-[2px] left-0 top-0 transition-all duration-300" 
-                      style={{ 
-                        width: `${Math.min((totalCost / 100) * 100, 100)}%`,
-                        backgroundColor: totalCost > 100 ? '#b91c1c' : '#2d5a27'
-                      }} 
-                    />
-                  </div>
-
-                  {/* Alarm boxes */}
-                  {totalCost > 100 ? (
-                    <div className="p-4 bg-red-50 border border-red-300 text-xs text-red-900 font-serif italic">
-                      <strong>Presupuesto Superado:</strong> Tu total es de ${totalCost} USD. Considera remover algunos de los componentes opcionales para mantenerte bajo el umbral de los $100 USD.
-                    </div>
-                  ) : (
-                    <div className="p-4 bg-green-50/50 border border-[#2d5a27]/30 text-xs text-[#2d5a27] font-serif italic">
-                      <strong>Presupuesto Óptimo:</strong> ¡Excelente! Has configurado tu máquina con éxito bajo el límite saludable de los $100 USD.
-                    </div>
-                  )}
-
-                  {/* Final specifications */}
-                  <div className="mt-4 pt-4 border-t border-[rgba(26,26,26,0.08)]">
-                    <div className="font-mono text-[9px] tracking-widest text-[rgba(26,26,26,0.6)] uppercase mb-3">Specs Finales</div>
-                    <div className="font-mono text-xs space-y-2">
-                      <div className="flex justify-between border-b border-[rgba(26,26,26,0.08)] pb-1.5">
-                        <span className="text-[rgba(26,26,26,0.6)]">CPU:</span>
-                        <span className="text-[#1a1a1a] font-semibold">{serverSpecs.cores} Núcleos</span>
+                    <div className="my-1">
+                      <div className="flex items-baseline gap-1 text-primary">
+                        <span className="text-xl font-bold text-muted">$</span>
+                        <span className="text-5xl font-bold tracking-tight text-[#0d0d0d]">{totalCost}</span>
+                        <span className="text-xs text-muted ml-2 font-bold">USD</span>
                       </div>
-                      <div className="flex justify-between border-b border-[rgba(26,26,26,0.08)] pb-1.5">
-                        <span className="text-[rgba(26,26,26,0.6)]">RAM:</span>
-                        <span className="text-[#2d5a27] font-semibold">{serverSpecs.ramGb} GB DDR4</span>
-                      </div>
-                      <div className="flex justify-between border-b border-[rgba(26,26,26,0.08)] pb-1.5">
-                        <span className="text-[rgba(26,26,26,0.6)]">Disco:</span>
-                        <span className="text-[#2d5a27] font-semibold">{serverSpecs.storageGb} GB</span>
-                      </div>
-                      <div className="flex justify-between pb-1">
-                        <span className="text-[rgba(26,26,26,0.6)]">Consumo:</span>
-                        <span className="text-[#1a1a1a] font-semibold">{serverSpecs.power}</span>
+                      <div className="text-[10px] text-muted uppercase mt-1 font-semibold">
+                        De un total de $100 USD recomendados
                       </div>
                     </div>
+
+                    {/* Organic Progress Bar */}
+                    <div className="relative h-2.5 bg-surface-soft rounded-full overflow-hidden">
+                      <div 
+                        className="absolute h-full left-0 top-0 transition-all duration-300 rounded-full" 
+                        style={{ 
+                          width: `${Math.min((totalCost / 100) * 100, 100)}%`,
+                          backgroundColor: totalCost > 100 ? '#B62B17' : '#492000'
+                        }} 
+                        id="budget-progress-bar"
+                      />
+                    </div>
+
+                    {/* Alarm boxes */}
+                    {totalCost > 0 ? (
+                      <div className="p-4 bg-error/5 border border-error/15 text-xs text-[#1e361e] font-medium rounded-lg">
+                        <strong className="uppercase block mb-1">Presupuesto Superado:</strong> Tu total es de ${totalCost} USD. Considera remover algunos de los componentes opcionales para mantenerte bajo el umbral de los $100 USD.
+                      </div>
+                    ) : (
+                      <div className="p-4 bg-primary/5 border border-primary/15 text-xs text-[#1e361e] font-medium rounded-lg">
+                        <strong className="uppercase block mb-1">Presupuesto Óptimo:</strong> ¡Excelente! Has configurado tu máquina con éxito bajo el límite saludable de los $100 USD.
+                      </div>
+                    )}
+
+                    {/* Final specifications */}
+                    <div className="mt-2 pt-4 border-t border-muted-soft/30">
+                      <div className="text-[9px] tracking-widest text-muted uppercase mb-3 font-bold">SPECS FINALES</div>
+                      <div className="text-xs space-y-2.5 font-medium">
+                        <div className="flex justify-between border-b border-muted-soft/20 pb-1.5">
+                          <span className="text-muted">CPU:</span>
+                          <span className="text-primary font-bold">{serverSpecs.cores} NÚCLEOS</span>
+                        </div>
+                        <div className="flex justify-between border-b border-muted-soft/20 pb-1.5">
+                          <span className="text-muted">RAM:</span>
+                          <span className="text-primary font-bold">{serverSpecs.ramGb} GB DDR4</span>
+                        </div>
+                        <div className="flex justify-between border-b border-muted-soft/20 pb-1.5">
+                          <span className="text-muted">DISCO:</span>
+                          <span className="text-primary font-bold">{serverSpecs.storageGb} GB</span>
+                        </div>
+                        <div className="flex justify-between pb-1">
+                          <span className="text-muted">CONSUMO:</span>
+                          <span className="text-primary font-bold uppercase">{serverSpecs.power}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Action CTA Button */}
+                    <button 
+                      onClick={() => setActiveTab("guia")}
+                      className="w-full bg-[#491f00] hover:bg-[#491f00]/90 text-white font-bold uppercase tracking-wider py-4 px-4 transition-all text-xs text-center block cursor-pointer mt-4 rounded-lg shadow-organic hover:shadow-organic-hover hover:translate-y-[-1px]"
+                      id="hardware-cta-button"
+                    >
+                      Comenzar Instalación
+                    </button>
                   </div>
-
-                  {/* Action CTA Button */}
-                  <button 
-                    onClick={() => setActiveTab("guia")}
-                    className="w-full bg-[#1a1a1a] text-white font-semibold uppercase tracking-wider p-4 hover:bg-[#2d5a27] hover:text-white transition-all text-xs text-center block cursor-pointer mt-auto"
-                  >
-                    Comenzar Instalación
-                  </button>
-
                 </motion.div>
               </React.Fragment>
             )}
@@ -662,39 +675,39 @@ export default function App() {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
-                        className="md:col-span-2 p-6 md:p-8 overflow-y-auto max-h-[85vh] flex flex-col gap-6"
+                        className="md:col-span-2 p-6 md:p-8 overflow-y-auto max-h-[85vh] flex flex-col gap-6 bg-canvas"
                       >
-                        <div className="flex flex-col sm:flex-row justify-between sm:items-start gap-4 border-b border-[rgba(26,26,26,0.08)] pb-4">
+                        <div className="flex flex-col sm:flex-row justify-between sm:items-start gap-4 border-b border-muted-soft/30 pb-5">
                           <div>
-                            <span className="font-mono text-[10px] tracking-widest text-[#2d5a27] uppercase font-semibold border border-[#2d5a27]/20 px-2.5 py-1 bg-[#2d5a27]/5">
+                            <span className="text-[9px] uppercase tracking-wider px-3 py-1 bg-primary/10 text-primary rounded-full font-bold inline-block">
                               {step.phaseTitle}
                             </span>
-                            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1a1a1a] mt-3 leading-tight">{step.title}</h2>
+                            <h2 className="text-2xl sm:text-3xl font-bold text-primary uppercase tracking-tight mt-3 leading-tight">{step.title}</h2>
                           </div>
 
                           <button
                             onClick={() => toggleStepCompleted(step.id)}
-                            className={`flex items-center gap-1.5 px-3 py-1.5 border font-mono text-[11px] font-semibold transition-all cursor-pointer ${
+                            className={`flex items-center gap-1.5 px-4 py-2 border transition-all cursor-pointer rounded-full text-xs font-bold uppercase tracking-wider ${
                               isCompleted
-                                ? "bg-[#2d5a27] text-white border-[#2d5a27]"
-                                : "bg-white text-[#1a1a1a] border-[#1a1a1a] hover:bg-neutral-50"
+                                ? "bg-primary text-white border-primary shadow-organic"
+                                : "bg-white text-ink border-muted-soft/40 hover:border-muted hover:shadow-organic shadow-sm"
                             }`}
                           >
-                            <span>{isCompleted ? "[X] Completado" : "[ ] Pendiente"}</span>
+                            <span>{isCompleted ? "✓ Completado" : "Pendiente"}</span>
                           </button>
                         </div>
 
                         {/* Step Description */}
-                        <div className="flex flex-col gap-4 font-serif text-sm text-[#1a1a1a] leading-relaxed">
-                          <p className="italic text-base text-[#1a1a1a] font-light">
+                        <div className="flex flex-col gap-4 text-xs sm:text-sm text-ink leading-relaxed font-sans">
+                          <p className="text-sm text-ink font-semibold">
                             {step.description}
                           </p>
 
-                          <ul className="mt-2 space-y-3 pl-4 border-l border-[#2d5a27]/20">
+                          <ul className="mt-2 space-y-3 pl-4 border-l border-primary/20">
                             {step.details.map((detail, idx) => (
-                              <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-[rgba(26,26,26,0.6)]">
-                                <span className="text-[#2d5a27] font-mono font-bold">▸</span>
-                                <span className="flex-1 whitespace-pre-line">{detail}</span>
+                              <li key={idx} className="flex items-start gap-2 text-xs text-ink font-sans">
+                                <span className="text-secondary font-bold">✦</span>
+                                <span className="flex-1 whitespace-pre-line font-medium">{detail}</span>
                               </li>
                             ))}
                           </ul>
@@ -702,21 +715,21 @@ export default function App() {
 
                         {/* Script / Code block */}
                         {step.codeBlock && (
-                          <div className="bg-[#1a1a1a] border border-[rgba(26,26,26,0.08)] overflow-hidden mt-2 font-mono">
-                            <div className="flex justify-between items-center bg-[#252525] px-4 py-2 border-b border-[#333] text-[10px]">
-                              <span className="text-neutral-400 font-bold uppercase tracking-wider">{step.codeLanguage || "bash"}</span>
+                          <div className="bg-[#121111] border border-muted-soft/30 overflow-hidden mt-2 rounded-xl shadow-organic">
+                            <div className="flex justify-between items-center bg-[#1c1b1b] px-4 py-2.5 border-b border-[#2d2c2c] text-[9px] font-bold text-muted">
+                              <span className="uppercase tracking-wider">{step.codeLanguage || "bash"}</span>
                               <button
                                 onClick={() => copyToClipboard(step.codeBlock!, step.id)}
-                                className="flex items-center gap-1 text-neutral-300 hover:text-white transition-all"
+                                className="flex items-center gap-1 text-secondary hover:text-white transition-all uppercase font-bold cursor-pointer"
                               >
                                 {copiedStepId === step.id ? (
-                                  <span className="text-emerald-400">¡Copiado!</span>
+                                  <span className="text-secondary font-bold">¡COPIADO!</span>
                                 ) : (
-                                  <span>[Copiar]</span>
+                                  <span>COPIAR</span>
                                 )}
                               </button>
                             </div>
-                            <pre className="p-4 text-xs text-emerald-400 overflow-x-auto leading-relaxed max-h-[250px]">
+                            <pre className="p-4 text-xs text-secondary/90 overflow-x-auto leading-relaxed max-h-[250px] font-mono">
                               <code>{step.codeBlock}</code>
                             </pre>
                           </div>
@@ -724,10 +737,13 @@ export default function App() {
 
                         {/* Pro-Tip Box */}
                         {step.proTip && (
-                          <div className="p-5 bg-[#fffef2] border border-[rgba(26,26,26,0.08)] flex items-start gap-3 mt-2">
+                          <div className="p-5 bg-secondary/5 border border-secondary/15 flex items-start gap-3 mt-2 rounded-xl shadow-organic">
                             <div>
-                              <p className="font-mono text-[10px] tracking-wider text-[#2d5a27] uppercase font-semibold">💡 Consejo de Experto</p>
-                              <p className="text-xs text-[rgba(26,26,26,0.6)] mt-1 font-serif italic leading-relaxed">
+                              <p className="text-[10px] tracking-wider text-secondary uppercase font-bold flex items-center gap-1.5 font-sans">
+                                <span>💡</span>
+                                <span>CONSEJO DE EXPERTO</span>
+                              </p>
+                              <p className="text-xs text-ink mt-1.5 leading-relaxed font-medium font-sans">
                                 {step.proTip}
                               </p>
                             </div>
@@ -735,7 +751,7 @@ export default function App() {
                         )}
 
                         {/* Stepper Navigation Buttons */}
-                        <div className="flex justify-between items-center pt-6 border-t border-[rgba(26,26,26,0.08)] mt-4">
+                        <div className="flex justify-between items-center pt-6 border-t border-muted-soft/30 mt-4">
                           {(() => {
                             const idx = INSTALL_STEPS.findIndex(s => s.id === step.id);
                             const prevStep = INSTALL_STEPS[idx - 1];
@@ -746,7 +762,7 @@ export default function App() {
                                 {prevStep ? (
                                   <button
                                     onClick={() => setCurrentStepId(prevStep.id)}
-                                    className="px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-[#1a1a1a] border border-[#1a1a1a] hover:bg-neutral-50 transition-colors cursor-pointer"
+                                    className="px-4 py-2.5 text-xs uppercase tracking-wider text-ink border border-muted-soft bg-white hover:bg-surface-soft transition-all cursor-pointer rounded-lg shadow-sm hover:translate-y-[-1px]"
                                   >
                                     Anterior
                                   </button>
@@ -757,14 +773,14 @@ export default function App() {
                                 {nextStep ? (
                                   <button
                                     onClick={() => setCurrentStepId(nextStep.id)}
-                                    className="px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-white bg-[#1a1a1a] hover:bg-[#2d5a27] transition-colors cursor-pointer"
+                                    className="px-5 py-2.5 text-xs uppercase tracking-wider text-white bg-primary hover:bg-primary-hover border border-primary transition-all cursor-pointer rounded-lg shadow-organic hover:translate-y-[-1px]"
                                   >
                                     Siguiente Paso
                                   </button>
                                 ) : (
                                   <button
                                     onClick={() => setActiveTab("simulador")}
-                                    className="px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-white bg-[#2d5a27] hover:bg-emerald-800 transition-colors cursor-pointer"
+                                    className="px-5 py-2.5 text-xs uppercase tracking-wider text-white bg-secondary hover:bg-secondary-hover border border-secondary transition-all cursor-pointer rounded-lg shadow-organic hover:translate-y-[-1px]"
                                   >
                                     Ir al Simulador
                                   </button>
@@ -773,7 +789,6 @@ export default function App() {
                             );
                           })()}
                         </div>
-
                       </motion.div>
 
                       {/* Right Column (1 col width: Steps Checklist) */}
@@ -782,76 +797,78 @@ export default function App() {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
-                        className="bg-white p-6 md:p-8 flex flex-col gap-6"
+                        className="bg-canvas p-6 md:p-8 flex flex-col gap-6"
                       >
-                        <div className="font-mono text-[10px] tracking-widest text-[rgba(26,26,26,0.6)] uppercase">
-                          Progreso de la Guía
-                        </div>
-
-                        <div>
-                          <div className="flex items-center gap-2 mb-1.5">
-                            <span className="text-2xl font-bold font-mono text-[#2d5a27]">{guideProgressPercent}%</span>
-                            <span className="text-xs font-mono text-[rgba(26,26,26,0.6)]">completado</span>
+                        <div className="bg-white border border-muted-soft/40 p-6 rounded-xl shadow-organic flex flex-col gap-6">
+                          <div className="text-[10px] tracking-widest text-muted uppercase font-bold">
+                            PROGRESO DE LA GUÍA
                           </div>
-                          <div className="w-full h-[2px] bg-[rgba(26,26,26,0.08)] relative">
-                            <div 
-                              className="absolute h-[2px] bg-[#2d5a27] transition-all duration-300"
-                              style={{ width: `${guideProgressPercent}%` }}
-                            />
+
+                          <div>
+                            <div className="flex items-center gap-2 mb-1.5">
+                              <span className="text-2xl font-bold text-primary">{guideProgressPercent}%</span>
+                              <span className="text-[10px] text-muted font-bold uppercase">completado</span>
+                            </div>
+                            <div className="w-full h-2.5 bg-surface-soft rounded-full overflow-hidden relative">
+                              <div 
+                                className="absolute h-full bg-primary transition-all duration-300 rounded-full"
+                                style={{ width: `${guideProgressPercent}%` }}
+                              />
+                            </div>
                           </div>
-                        </div>
 
-                        <div className="font-mono text-[9px] tracking-widest text-[rgba(26,26,26,0.6)] uppercase pb-2 border-b border-[rgba(26,26,26,0.08)] mt-2">
-                          Lista de Verificación
-                        </div>
+                          <div className="text-[9px] tracking-widest text-muted uppercase pb-2 border-b border-muted-soft/20 font-bold mt-2">
+                            LISTA DE VERIFICACIÓN
+                          </div>
 
-                        <div className="space-y-1.5 overflow-y-auto max-h-[350px] pr-2">
-                          {INSTALL_STEPS.map((s, idx) => {
-                            const isCurrent = currentStepId === s.id;
-                            const isCompleted = completedSteps[s.id];
-                            return (
-                              <div
-                                key={s.id}
-                                onClick={() => setCurrentStepId(s.id)}
-                                className={`flex items-start gap-2.5 p-2 border cursor-pointer transition-all ${
-                                  isCurrent
-                                    ? "bg-[#fffef2] border-[#2d5a27]"
-                                    : "bg-transparent border-transparent hover:bg-neutral-50"
-                                }`}
-                              >
-                                <button
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    toggleStepCompleted(s.id);
-                                  }}
-                                  className={`p-0.5 rounded border transition-all text-[8px] font-mono leading-none mt-0.5 flex-shrink-0 ${
-                                    isCompleted 
-                                      ? "bg-[#2d5a27] text-white border-[#2d5a27]" 
-                                      : "bg-white border-[rgba(26,26,26,0.08)] text-transparent"
+                          <div className="space-y-3 overflow-y-auto max-h-[320px] pr-2">
+                            {INSTALL_STEPS.map((s, idx) => {
+                              const isCurrent = currentStepId === s.id;
+                              const isCompleted = completedSteps[s.id];
+                              return (
+                                <div
+                                  key={s.id}
+                                  onClick={() => setCurrentStepId(s.id)}
+                                  className={`flex items-start gap-2.5 p-3 border cursor-pointer transition-all rounded-lg ${
+                                    isCurrent
+                                      ? "bg-primary/5 border-primary shadow-organic"
+                                      : "bg-white border-muted-soft/40 shadow-organic hover:border-muted hover:shadow-organic-hover hover:translate-y-[-1px]"
                                   }`}
                                 >
-                                  [x]
-                                </button>
-                                <div className="text-left">
-                                  <div className={`text-xs leading-tight font-serif ${isCompleted ? "line-through text-[rgba(26,26,26,0.6)]" : "text-[#1a1a1a] font-semibold"}`}>
-                                    {s.title.split(".")[1] || s.title}
-                                  </div>
-                                  <div className="text-[9px] font-mono text-[rgba(26,26,26,0.6)] uppercase mt-0.5">
-                                    Fase 0{idx + 1}
+                                  <button
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      toggleStepCompleted(s.id);
+                                    }}
+                                    className={`w-5 h-5 rounded border transition-all flex items-center justify-center mt-0.5 flex-shrink-0 cursor-pointer ${
+                                      isCompleted 
+                                        ? "bg-primary border-primary text-white" 
+                                        : "bg-white border-muted-soft/60 text-transparent"
+                                    }`}
+                                  >
+                                    {isCompleted && <span className="font-bold text-[10px]">✓</span>}
+                                  </button>
+                                  <div className="text-left flex-1 min-w-0 font-sans">
+                                    <div className={`text-xs leading-snug font-bold ${isCompleted ? "line-through text-muted" : "text-ink"}`}>
+                                      {s.title.split(".")[1] || s.title}
+                                    </div>
+                                    <div className="text-[9px] text-muted font-bold uppercase mt-1">
+                                      FASE 0{idx + 1}
+                                    </div>
                                   </div>
                                 </div>
-                              </div>
-                            );
-                          })}
-                        </div>
+                              );
+                            })}
+                          </div>
 
-                        {/* Simulated CTA to Launch Lab */}
-                        <button
-                          onClick={() => setActiveTab("simulador")}
-                          className="w-full bg-[#1a1a1a] text-white font-semibold uppercase tracking-wider p-4 hover:bg-[#2d5a27] hover:text-white transition-all text-xs text-center block cursor-pointer mt-auto"
-                        >
-                          Laboratorio Virtual
-                        </button>
+                          {/* Simulated CTA to Launch Lab */}
+                          <button
+                            onClick={() => setActiveTab("simulador")}
+                            className="w-full bg-primary hover:bg-primary-hover text-white font-bold uppercase tracking-wider py-4 px-4 transition-all text-xs text-center block cursor-pointer mt-4 rounded-lg shadow-organic hover:shadow-organic-hover hover:translate-y-[-1px]"
+                          >
+                            Laboratorio Virtual
+                          </button>
+                        </div>
                       </motion.div>
                     </>
                   );
@@ -868,93 +885,93 @@ export default function App() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="md:col-span-2 p-6 md:p-8 overflow-y-auto max-h-[85vh] flex flex-col gap-6"
+                  className="md:col-span-2 p-6 md:p-8 overflow-y-auto max-h-[85vh] flex flex-col gap-6 bg-canvas"
                 >
-                  <div className="font-mono text-[10px] tracking-widest text-[rgba(26,26,26,0.6)] uppercase">
-                    Fase 03: Servidor Virtualizado
+                  <div className="text-[9px] tracking-widest text-muted uppercase font-bold">
+                    FASE 03: SERVIDOR VIRTUALIZADO
                   </div>
 
                   <div>
-                    <h2 className="font-serif text-2xl font-semibold text-[#1a1a1a]">
-                      Proxmox VE ({selectedBase.name.split("(")[0]})
+                    <h2 className="text-2xl font-bold tracking-tight text-primary uppercase">
+                      PROXMOX VE ({selectedBase.name.split("(")[0]})
                     </h2>
-                    <p className="text-xs text-[rgba(26,26,26,0.6)] mt-1">
+                    <p className="text-xs text-muted font-sans mt-2 font-medium leading-relaxed">
                       Monitoriza la carga de tu CPU, memoria RAM y almacenamiento en tiempo real bajo la pila Docker simulada.
                     </p>
 
                     {/* Dials Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-6">
                       {/* CPU Dial */}
-                      <div className="bg-white border border-[rgba(26,26,26,0.08)] p-4 flex flex-col items-center">
-                        <span className="text-[9px] font-mono font-bold text-[rgba(26,26,26,0.6)] uppercase tracking-wider">Carga de CPU</span>
-                        <div className="relative w-24 h-24 flex items-center justify-center mt-3">
+                      <div className="bg-white border border-muted-soft/40 p-5 flex flex-col items-center rounded-xl shadow-organic hover:shadow-organic-hover hover:translate-y-[-1px] transition-all">
+                        <span className="text-[10px] tracking-wider text-muted uppercase font-bold">CARGA DE CPU</span>
+                        <div className="relative w-24 h-24 flex items-center justify-center mt-4">
                           <svg className="w-full h-full -rotate-90">
-                            <circle cx="48" cy="48" r="38" className="stroke-[rgba(26,26,26,0.08)]" strokeWidth="4" fill="transparent" />
+                            <circle cx="48" cy="48" r="38" className="stroke-surface-soft" strokeWidth="6" fill="transparent" />
                             <circle 
                               cx="48" 
                               cy="48" 
                               r="38" 
-                              className="stroke-[#2d5a27] transition-all duration-500" 
-                              strokeWidth="4" 
+                              className="stroke-primary transition-all duration-500" 
+                              strokeWidth="6" 
                               strokeDasharray={`${2 * Math.PI * 38}`}
                               strokeDashoffset={`${2 * Math.PI * 38 * (1 - simMetrics.cpuPct / 100)}`}
                               strokeLinecap="round"
                               fill="transparent" 
                             />
                           </svg>
-                          <div className="absolute flex flex-col items-center justify-center font-mono">
-                            <span className="text-lg font-bold text-[#1a1a1a]">{simMetrics.cpuPct}%</span>
-                            <span className="text-[8px] text-[rgba(26,26,26,0.6)]">{serverSpecs.cores} Cores</span>
+                          <div className="absolute flex flex-col items-center justify-center font-sans">
+                            <span className="text-lg font-bold text-ink">{simMetrics.cpuPct}%</span>
+                            <span className="text-[8px] font-bold text-muted uppercase">{serverSpecs.cores} CORES</span>
                           </div>
                         </div>
                       </div>
 
                       {/* RAM Dial */}
-                      <div className="bg-white border border-[rgba(26,26,26,0.08)] p-4 flex flex-col items-center">
-                        <span className="text-[9px] font-mono font-bold text-[rgba(26,26,26,0.6)] uppercase tracking-wider">Memoria RAM</span>
-                        <div className="relative w-24 h-24 flex items-center justify-center mt-3">
+                      <div className="bg-white border border-muted-soft/40 p-5 flex flex-col items-center rounded-xl shadow-organic hover:shadow-organic-hover hover:translate-y-[-1px] transition-all">
+                        <span className="text-[10px] tracking-wider text-muted uppercase font-bold">MEMORIA RAM</span>
+                        <div className="relative w-24 h-24 flex items-center justify-center mt-4">
                           <svg className="w-full h-full -rotate-90">
-                            <circle cx="48" cy="48" r="38" className="stroke-[rgba(26,26,26,0.08)]" strokeWidth="4" fill="transparent" />
+                            <circle cx="48" cy="48" r="38" className="stroke-surface-soft" strokeWidth="6" fill="transparent" />
                             <circle 
                               cx="48" 
                               cy="48" 
                               r="38" 
-                              className={`transition-all duration-500 ${simMetrics.ramPct > 90 ? 'stroke-red-650' : 'stroke-[#2d5a27]'}`} 
-                              strokeWidth="4" 
+                              className={`transition-all duration-500 ${simMetrics.ramPct > 90 ? 'stroke-red-500' : 'stroke-secondary'}`} 
+                              strokeWidth="6" 
                               strokeDasharray={`${2 * Math.PI * 38}`}
                               strokeDashoffset={`${2 * Math.PI * 38 * (1 - simMetrics.ramPct / 100)}`}
                               strokeLinecap="round"
                               fill="transparent" 
                             />
                           </svg>
-                          <div className="absolute flex flex-col items-center justify-center font-mono">
-                            <span className="text-lg font-bold text-[#1a1a1a]">{simMetrics.ramPct}%</span>
-                            <span className="text-[8px] text-[rgba(26,26,26,0.6)]">{simMetrics.ramUsedGb}/{simMetrics.ramTotalGb}GB</span>
+                          <div className="absolute flex flex-col items-center justify-center font-sans">
+                            <span className="text-lg font-bold text-ink">{simMetrics.ramPct}%</span>
+                            <span className="text-[8px] font-bold text-muted uppercase">{simMetrics.ramUsedGb}/{simMetrics.ramTotalGb}GB</span>
                           </div>
                         </div>
                       </div>
 
                       {/* Storage Dial */}
-                      <div className="bg-white border border-[rgba(26,26,26,0.08)] p-4 flex flex-col items-center">
-                        <span className="text-[9px] font-mono font-bold text-[rgba(26,26,26,0.6)] uppercase tracking-wider">Almacenamiento</span>
-                        <div className="relative w-24 h-24 flex items-center justify-center mt-3">
+                      <div className="bg-white border border-muted-soft/40 p-5 flex flex-col items-center rounded-xl shadow-organic hover:shadow-organic-hover hover:translate-y-[-1px] transition-all">
+                        <span className="text-[10px] tracking-wider text-muted uppercase font-bold">ALMACENAMIENTO</span>
+                        <div className="relative w-24 h-24 flex items-center justify-center mt-4">
                           <svg className="w-full h-full -rotate-90">
-                            <circle cx="48" cy="48" r="38" className="stroke-[rgba(26,26,26,0.08)]" strokeWidth="4" fill="transparent" />
+                            <circle cx="48" cy="48" r="38" className="stroke-surface-soft" strokeWidth="6" fill="transparent" />
                             <circle 
                               cx="48" 
                               cy="48" 
                               r="38" 
-                              className="stroke-[#2d5a27] transition-all duration-500" 
-                              strokeWidth="4" 
+                              className="stroke-primary/80 transition-all duration-500" 
+                              strokeWidth="6" 
                               strokeDasharray={`${2 * Math.PI * 38}`}
                               strokeDashoffset={`${2 * Math.PI * 38 * (1 - simMetrics.diskPct / 100)}`}
                               strokeLinecap="round"
                               fill="transparent" 
                             />
                           </svg>
-                          <div className="absolute flex flex-col items-center justify-center font-mono">
-                            <span className="text-lg font-bold text-[#1a1a1a]">{simMetrics.diskPct}%</span>
-                            <span className="text-[8px] text-[rgba(26,26,26,0.6)]">{simMetrics.diskUsedGb}/{simMetrics.diskTotalGb}GB</span>
+                          <div className="absolute flex flex-col items-center justify-center font-sans">
+                            <span className="text-lg font-bold text-ink">{simMetrics.diskPct}%</span>
+                            <span className="text-[8px] font-bold text-muted uppercase">{simMetrics.diskUsedGb}/{simMetrics.diskTotalGb}GB</span>
                           </div>
                         </div>
                       </div>
@@ -962,74 +979,74 @@ export default function App() {
 
                     {/* Exceeded RAM error info */}
                     {simMetrics.ramPct > 90 && (
-                      <div className="mt-4 p-4 bg-red-50 border border-red-300 text-xs text-red-900 font-serif italic">
-                        <strong>Límite de RAM Excedido:</strong> Has superado el 90% de RAM virtual. Proxmox activará 'OOM Killer' en producción. Añade más RAM en la pestaña de Hardware para prevenir bloqueos de contenedores.
+                      <div className="mt-4 p-4 bg-red-50 border border-red-200 text-xs text-red-800 font-sans rounded-xl shadow-organic">
+                        <strong className="uppercase block mb-1 text-red-900 font-bold">💡 LÍMITE DE RAM EXCEDIDO:</strong> Has superado el 90% de RAM virtual. Proxmox activará 'OOM Killer' en producción. Añade más RAM en la pestaña de Hardware para prevenir bloqueos de contenedores.
                       </div>
                     )}
                   </div>
 
                   {/* App Docker Catalog */}
                   <div className="mt-2">
-                    <h2 className="font-serif text-2xl font-semibold text-[#1a1a1a]">
+                    <h2 className="text-xl font-bold tracking-tight text-primary uppercase">
                       Tienda de Aplicaciones (Contenedores Docker)
                     </h2>
-                    <p className="text-xs text-[rgba(26,26,26,0.6)] mt-1">
+                    <p className="text-xs text-muted font-sans mt-2 font-medium leading-relaxed">
                       Despliega contenedores virtuales en un clic para autohospedar tus servicios web favoritos.
                     </p>
 
-                    <div className="space-y-4 mt-5">
+                    <div className="space-y-5 mt-5">
                       {APP_TEMPLATES.map(app => {
                         const isDeployed = deployedApps[app.id]?.isActive;
                         return (
                           <div 
                             key={app.id} 
-                            className={`p-5 border transition-all ${
+                            className={`p-5 border transition-all rounded-xl ${
                               isDeployed 
-                                ? "bg-[#fffef2] border-[#2d5a27]" 
-                                : "bg-white border-[rgba(26,26,26,0.08)] hover:bg-neutral-50"
+                                ? "bg-primary/5 border-primary shadow-organic" 
+                                : "bg-white border-muted-soft/40 shadow-sm hover:shadow-organic hover:border-muted hover:translate-y-[-1px]"
                             }`}
                           >
                             <div className="flex flex-col sm:flex-row justify-between sm:items-start gap-4">
                               <div className="flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <h3 className="font-serif font-bold text-base text-[#1a1a1a]">{app.name}</h3>
-                                  <span className="font-mono text-[8px] uppercase tracking-wider px-1.5 py-0.5 bg-[#2d5a27]/10 text-[#2d5a27] border border-[#2d5a27]/20 rounded">
+                                  <h3 className="text-base text-ink font-bold uppercase">{app.name}</h3>
+                                  <span className="text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 bg-surface-soft text-primary rounded-full">
                                     {app.category}
                                   </span>
-                                  <span className="font-mono text-[10px] text-[rgba(26,26,26,0.6)]">Puerto: {app.defaultPort}</span>
+                                  <span className="text-[10px] font-semibold text-muted font-mono">PUERTO: {app.defaultPort}</span>
                                 </div>
-                                <p className="text-xs font-semibold text-[#2d5a27] mt-1">{app.tagline}</p>
-                                <p className="text-xs text-[rgba(26,26,26,0.6)] mt-2 font-serif leading-relaxed italic">{app.description}</p>
+                                <p className="text-xs font-bold text-secondary mt-1.5 uppercase font-sans">{app.tagline}</p>
+                                <p className="text-xs text-ink mt-2 font-medium leading-relaxed font-sans">{app.description}</p>
                                 
                                 <details className="mt-3 group">
-                                  <summary className="text-[10px] text-[rgba(26,26,26,0.6)] hover:text-[#1a1a1a] cursor-pointer font-mono uppercase tracking-wider select-none">
+                                  <summary className="text-[10px] text-muted hover:text-ink cursor-pointer font-bold uppercase tracking-wider select-none">
                                     [Ver Docker Compose YML]
                                   </summary>
-                                  <div className="mt-2 bg-[#1a1a1a] p-4 border border-[#333] font-mono text-[10px] text-emerald-400 overflow-x-auto relative">
+                                  <div className="mt-3 bg-[#121111] p-4 border border-muted-soft/30 font-mono text-[10px] text-secondary/90 overflow-x-auto relative rounded-lg shadow-organic">
                                     <button 
                                       onClick={() => copyToClipboard(app.dockerCompose, app.id)}
-                                      className="absolute top-2 right-2 text-neutral-400 hover:text-white bg-[#333] px-2 py-0.5 text-[9px] font-mono"
+                                      className="absolute top-2.5 right-2.5 text-secondary hover:text-white bg-[#1c1b1b] px-3 py-1.5 text-[9px] font-bold uppercase border border-muted-soft/30 rounded cursor-pointer"
                                     >
-                                      {copiedStepId === app.id ? "¡Copiado!" : "Copiar"}
+                                      {copiedStepId === app.id ? "¡COPIADO!" : "COPIAR"}
                                     </button>
-                                    <pre>{app.dockerCompose}</pre>
+                                    <pre className="mt-2 text-secondary/80 font-mono">{app.dockerCompose}</pre>
                                   </div>
                                 </details>
                               </div>
 
                               <div className="flex sm:flex-col items-start sm:items-end justify-between sm:justify-start gap-4 flex-shrink-0">
-                                <div className="font-mono text-[10px] text-[rgba(26,26,26,0.6)] space-y-0.5 text-left sm:text-right">
+                                <div className="text-[10px] text-muted font-bold space-y-0.5 text-left sm:text-right uppercase">
                                   <div>RAM: ~{app.ramUsageMb} MB</div>
                                   <div>CPU: ~{app.cpuUsagePct}%</div>
-                                  <div>Disco: ~{app.diskUsageGb} GB</div>
+                                  <div>DISCO: ~{app.diskUsageGb} GB</div>
                                 </div>
 
                                 <button
                                   onClick={() => toggleAppDeployment(app.id)}
-                                  className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                                  className={`px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer rounded-lg border ${
                                     isDeployed
-                                      ? "bg-red-50 text-red-700 border border-red-300 hover:bg-red-100"
-                                      : "bg-[#1a1a1a] text-white hover:bg-[#2d5a27]"
+                                      ? "bg-red-600 hover:bg-red-700 text-white border-red-600 shadow-sm"
+                                      : "bg-primary hover:bg-primary-hover text-white border-primary shadow-organic"
                                   }`}
                                 >
                                   {isDeployed ? "Apagar" : "Instalar"}
@@ -1049,56 +1066,58 @@ export default function App() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="bg-white p-6 md:p-8 flex flex-col gap-6"
+                  className="bg-canvas p-6 md:p-8 flex flex-col gap-6"
                 >
-                  {/* ROI Analysis */}
-                  <div>
-                    <div className="font-mono text-[10px] tracking-widest text-[rgba(26,26,26,0.6)] uppercase mb-3">
-                      Análisis Financiero
-                    </div>
-                    <h3 className="font-serif text-lg font-bold text-[#1a1a1a]">
-                      Retorno de Inversión (ROI)
-                    </h3>
-                    <p className="text-xs text-[rgba(26,26,26,0.6)] mt-1 font-serif leading-relaxed italic">
-                      Al autohospedar en lugar de pagar almacenamiento u otras cuotas en la nube, ahorras capital real:
-                    </p>
-
-                    <div className="my-4 p-4 bg-[#fffef2] border border-[rgba(26,26,26,0.08)]">
-                      <div className="font-mono text-[9px] text-[rgba(26,26,26,0.6)] uppercase">Ahorro Mensual</div>
-                      <div className="font-mono text-3xl font-bold text-[#2d5a27] mt-1">+${simMetrics.monthlySavings} USD</div>
-                    </div>
-
-                    <div className="font-mono text-[10px] text-[rgba(26,26,26,0.6)] space-y-1.5 mt-2">
-                      <div className="flex justify-between border-b border-[rgba(26,26,26,0.08)] pb-1">
-                        <span>Costo inicial:</span>
-                        <span>${totalCost} USD</span>
+                  <div className="bg-white border border-muted-soft/40 p-6 rounded-xl shadow-organic flex flex-col gap-6">
+                    {/* ROI Analysis */}
+                    <div>
+                      <div className="text-[10px] tracking-widest text-muted uppercase font-bold mb-3">
+                        ANÁLISIS FINANCIERO
                       </div>
-                      <div className="flex justify-between border-b border-[rgba(26,26,26,0.08)] pb-1">
-                        <span>Luz estimada:</span>
-                        <span>~${selectedBaseId === "raspberry-pi-4" ? "6" : "15"} USD/año</span>
+                      <h3 className="text-lg font-bold text-primary uppercase">
+                        Retorno de Inversión (ROI)
+                      </h3>
+                      <p className="text-xs text-muted mt-2 font-medium leading-relaxed font-sans">
+                        Al autohospedar en lugar de pagar almacenamiento u otras cuotas en la nube, ahorras capital real:
+                      </p>
+
+                      <div className="my-4 p-4 bg-primary/5 border border-primary/20 rounded-lg shadow-organic transition-all hover:translate-y-[-1px]">
+                        <div className="text-[9px] text-muted uppercase font-bold">Ahorro Mensual Estimado</div>
+                        <div className="text-2xl font-bold text-primary mt-1">+${simMetrics.monthlySavings} USD / MES</div>
                       </div>
-                      <div className="flex justify-between text-[#2d5a27] font-bold">
-                        <span>Amortización:</span>
-                        <span>
-                          {simMetrics.monthlySavings > 0 
-                            ? `${Math.max(Math.ceil(totalCost / simMetrics.monthlySavings), 1)} meses` 
-                            : "Activa apps"}
-                        </span>
+
+                      <div className="text-[10px] text-muted font-bold space-y-1.5 mt-4 uppercase font-sans">
+                        <div className="flex justify-between border-b border-muted-soft/20 pb-1.5">
+                          <span>Costo inicial:</span>
+                          <span className="text-ink font-bold">${totalCost} USD</span>
+                        </div>
+                        <div className="flex justify-between border-b border-muted-soft/20 pb-1.5">
+                          <span>Luz estimada:</span>
+                          <span className="text-ink font-bold">~${selectedBaseId === "raspberry-pi-4" ? "6" : "15"} USD/año</span>
+                        </div>
+                        <div className="flex justify-between text-secondary font-bold">
+                          <span>Amortización:</span>
+                          <span>
+                            {simMetrics.monthlySavings > 0 
+                              ? `${Math.max(Math.ceil(totalCost / simMetrics.monthlySavings), 1)} meses` 
+                              : "ACTIVA APPS"}
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Terminal simulation log log */}
-                  <div className="flex-1 flex flex-col min-h-[250px] border-t border-[rgba(26,26,26,0.08)] pt-6">
-                    <div className="flex justify-between items-center mb-3">
-                      <span className="font-mono text-[10px] tracking-widest text-[rgba(26,26,26,0.6)] uppercase">Registro de Consola</span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#2d5a27] animate-pulse" />
-                    </div>
+                    {/* Terminal simulation log log */}
+                    <div className="flex-1 flex flex-col min-h-[220px] border-t border-muted-soft/20 pt-6">
+                      <div className="flex justify-between items-center mb-3">
+                        <span className="text-[10px] tracking-widest text-muted font-bold uppercase">REGISTRO DE CONSOLA</span>
+                        <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                      </div>
 
-                    <div className="bg-[#1a1a1a] text-emerald-400 p-4 font-mono text-[10px] flex-1 overflow-y-auto space-y-1 max-h-[300px] border border-[#333]">
-                      {simLog.map((log, idx) => (
-                        <p key={idx} className="leading-relaxed whitespace-pre-wrap break-all">{log}</p>
-                      ))}
+                      <div className="bg-[#121111] text-[#E5C07B] p-4 font-mono text-[10px] flex-1 overflow-y-auto space-y-1 max-h-[280px] border border-muted-soft/30 rounded-lg shadow-organic">
+                        {simLog.map((log, idx) => (
+                          <p key={idx} className="leading-relaxed whitespace-pre-wrap break-all text-secondary/90">{log}</p>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
@@ -1115,27 +1134,27 @@ export default function App() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="md:col-span-2 p-6 md:p-8 overflow-y-auto max-h-[85vh] flex flex-col gap-4"
+                  className="md:col-span-2 p-6 md:p-8 overflow-y-auto max-h-[85vh] flex flex-col gap-4 bg-canvas"
                 >
-                  <div className="font-mono text-[10px] tracking-widest text-[rgba(26,26,26,0.6)] uppercase">
-                    Fase 04: Consultoría Estratégica IA
+                  <div className="text-[9px] tracking-widest text-muted uppercase font-bold">
+                    FASE 04: CONSULTORÍA ESTRATÉGICA IA
                   </div>
 
                   {/* Main chat window container */}
-                  <div className="flex flex-col h-[500px] bg-white border border-[rgba(26,26,26,0.08)]">
+                  <div className="flex flex-col h-[500px] bg-white border border-muted-soft/40 rounded-xl shadow-organic overflow-hidden">
                     {/* Chat header */}
-                    <div className="px-5 py-3 border-b border-[rgba(26,26,26,0.08)] flex justify-between items-center bg-[#fffef2]">
+                    <div className="px-5 py-4 border-b border-muted-soft/30 flex justify-between items-center bg-surface-soft">
                       <div className="flex items-center gap-2">
-                        <span className="font-serif font-bold text-sm text-[#1a1a1a]">Consultor de Home Lab Inteligente</span>
-                        <span className="font-mono text-[8px] uppercase tracking-wider px-1.5 py-0.5 bg-[#2d5a27]/10 text-[#2d5a27] border border-[#2d5a27]/20 rounded">
-                          Gemini 3.5 Flash
+                        <span className="font-bold text-xs sm:text-sm text-primary uppercase">CONSULTOR HOME LAB INTELIGENTE</span>
+                        <span className="text-[8px] uppercase tracking-wider px-2.5 py-1 bg-primary/10 text-primary font-bold rounded-full">
+                          Gemini 2.5 Flash
                         </span>
                       </div>
-                      <span className="font-mono text-[9px] text-[rgba(26,26,26,0.6)]">Server Proxy</span>
+                      <span className="text-[9px] font-bold text-muted uppercase">Conexión Segura</span>
                     </div>
 
                     {/* Chat messages */}
-                    <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-neutral-50/50">
+                    <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-canvas/30">
                       {chatMessages.map(msg => {
                         const isUser = msg.role === "user";
                         return (
@@ -1143,21 +1162,17 @@ export default function App() {
                             key={msg.id}
                             className={`flex gap-3 max-w-[85%] ${isUser ? "ml-auto flex-row-reverse" : "mr-auto"}`}
                           >
-                            <div className={`w-7 h-7 rounded font-mono text-[10px] font-bold flex items-center justify-center border ${
+                            <div className={`w-8 h-8 rounded-full font-sans text-[10px] font-bold flex items-center justify-center border shadow-sm ${
                               isUser 
-                                ? "bg-[#2d5a27] border-[#2d5a27] text-white" 
-                                : "bg-white border-[rgba(26,26,26,0.08)] text-[#1a1a1a]"
+                                ? "bg-primary text-white border-primary" 
+                                : "bg-secondary text-white border-secondary"
                             }`}>
-                              {isUser ? "TÚ" : "IA"}
+                              {isUser ? "Tú" : "IA"}
                             </div>
 
-                            <div className={`p-4 border font-serif text-xs sm:text-sm leading-relaxed ${
-                              isUser
-                                ? "bg-[#fffef2] text-[#1a1a1a] border-[#2d5a27]/30"
-                                : "bg-white text-[#1a1a1a] border-[rgba(26,26,26,0.08)]"
-                            }`}>
-                              <p className="whitespace-pre-wrap">{msg.content}</p>
-                              <div className="mt-1.5 font-mono text-[8px] text-[rgba(26,26,26,0.6)] text-right">{msg.timestamp}</div>
+                            <div className="p-4 border border-muted-soft/30 text-xs sm:text-sm leading-relaxed rounded-xl shadow-sm bg-white text-ink font-sans">
+                              <p className="whitespace-pre-wrap font-medium">{msg.content}</p>
+                              <div className="mt-2 text-[8px] text-muted font-bold text-right">{msg.timestamp}</div>
                             </div>
                           </div>
                         );
@@ -1165,11 +1180,12 @@ export default function App() {
 
                       {isChatLoading && (
                         <div className="flex gap-3 max-w-[85%] mr-auto">
-                          <div className="w-7 h-7 rounded bg-white border border-[rgba(26,26,26,0.08)] flex items-center justify-center font-mono text-[10px] animate-pulse">
+                          <div className="w-8 h-8 rounded-full bg-secondary border border-secondary text-white flex items-center justify-center text-[10px] font-bold animate-pulse">
                             IA
                           </div>
-                          <div className="bg-white text-[rgba(26,26,26,0.6)] border border-[rgba(26,26,26,0.08)] p-4 text-xs font-serif italic flex items-center gap-2">
-                            <span>Redactando solución técnica...</span>
+                          <div className="bg-white text-muted border border-muted-soft/30 p-4 text-xs rounded-xl flex items-center gap-2 shadow-sm font-sans">
+                            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                            <span className="font-bold">Redactando respuesta técnica...</span>
                           </div>
                         </div>
                       )}
@@ -1177,20 +1193,20 @@ export default function App() {
                     </div>
 
                     {/* Chat input form */}
-                    <form onSubmit={handleSendMessage} className="p-3 border-t border-[rgba(26,26,26,0.08)] bg-[#fffef2] flex items-center gap-2">
+                    <form onSubmit={handleSendMessage} className="p-3.5 border-t border-muted-soft/20 bg-white flex items-center gap-2">
                       <input
                         type="text"
                         value={chatInput}
                         onChange={(e) => setChatInput(e.target.value)}
-                        placeholder="Pregúntame sobre BIOS, Docker compose, Proxmox, RAID, VPN..."
+                        placeholder="Pregúntame sobre BIOS, Docker Compose, Proxmox, RAID, VPN..."
                         disabled={isChatLoading}
-                        className="flex-1 bg-white border border-[rgba(26,26,26,0.08)] px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-[#2d5a27] placeholder-neutral-400"
+                        className="flex-1 bg-canvas border border-muted-soft/40 px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-primary focus:bg-white placeholder-neutral-400 rounded-full shadow-inner font-sans font-medium"
                       />
                       <button
                         id="submit-chat-btn"
                         type="submit"
                         disabled={!chatInput.trim() || isChatLoading}
-                        className="p-3 bg-[#1a1a1a] text-white hover:bg-[#2d5a27] disabled:opacity-40 transition-colors cursor-pointer"
+                        className="p-3 bg-primary text-white border border-primary hover:bg-primary-hover disabled:opacity-40 transition-all cursor-pointer rounded-full shadow-organic flex items-center justify-center"
                       >
                         <Send className="w-4 h-4" />
                       </button>
@@ -1204,41 +1220,43 @@ export default function App() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="bg-white p-6 md:p-8 flex flex-col gap-6"
+                  className="bg-canvas p-6 md:p-8 flex flex-col gap-6"
                 >
-                  <div>
-                    <div className="font-mono text-[10px] tracking-widest text-[rgba(26,26,26,0.6)] uppercase mb-3">
-                      Preguntas de Arranque
-                    </div>
-                    <p className="text-xs text-[rgba(26,26,26,0.6)] font-serif italic leading-relaxed mb-4">
-                      Presiona una de estas sugerencias preparadas para consultarle al experto del laboratorio:
-                    </p>
+                  <div className="bg-white border border-muted-soft/40 p-6 rounded-xl shadow-organic flex flex-col gap-6">
+                    <div>
+                      <div className="text-[10px] tracking-widest text-muted uppercase font-bold mb-3">
+                        PREGUNTAS DE ARRANQUE
+                      </div>
+                      <p className="text-xs text-muted leading-relaxed font-sans font-medium mb-4">
+                        Presiona una de estas sugerencias preparadas para consultarle al experto del laboratorio:
+                      </p>
 
-                    <div className="space-y-2">
-                      {[
-                        "¿Por qué se prefiere Proxmox sobre Windows Server?",
-                        "¿Cómo configuro la BIOS de un HP Prodesk?",
-                        "¿Qué es Docker y por qué es mejor que una VM?",
-                        "¿Cómo puedo acceder seguro desde afuera con VPN?",
-                        "Plantilla docker-compose para Jellyfin",
-                        "¿Cuánto consume en electricidad una Mini PC de 35W?"
-                      ].map((question, idx) => (
-                        <button
-                          key={idx}
-                          onClick={() => handleQuickQuestion(question)}
-                          className="w-full text-left p-2.5 border border-[rgba(26,26,26,0.08)] hover:border-[#2d5a27] hover:bg-[#fffef2] text-xs font-serif text-[rgba(26,26,26,0.6)] hover:text-[#1a1a1a] transition-all cursor-pointer leading-snug flex items-start gap-1.5"
-                        >
-                          <span className="text-[#2d5a27] font-mono">▸</span>
-                          <span>{question}</span>
-                        </button>
-                      ))}
+                      <div className="space-y-3">
+                        {[
+                          "¿Por qué se prefiere Proxmox sobre Windows Server?",
+                          "¿Cómo configuro la BIOS de un HP Prodesk?",
+                          "¿Qué es Docker y por qué es mejor que una VM?",
+                          "¿Cómo puedo acceder seguro desde afuera con VPN?",
+                          "Plantilla docker-compose para Jellyfin",
+                          "¿Cuánto consume en electricidad una Mini PC de 35W?"
+                        ].map((question, idx) => (
+                          <button
+                            key={idx}
+                            onClick={() => handleQuickQuestion(question)}
+                            className="w-full text-left p-2.5 border border-muted-soft/40 bg-white hover:bg-surface-soft hover:border-primary text-xs text-ink transition-all cursor-pointer leading-snug flex items-start gap-1.5 rounded-lg shadow-sm font-sans font-medium"
+                          >
+                            <span className="text-secondary font-bold">✦</span>
+                            <span>{question}</span>
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="mt-auto border-t border-[rgba(26,26,26,0.08)] pt-4">
-                    <div className="font-mono text-[9px] text-[rgba(26,26,26,0.6)] uppercase flex items-center gap-1.5 leading-none">
-                      <span>[!]</span>
-                      <span>Canal cifrado con Gemini API</span>
+                    <div className="mt-auto border-t border-muted-soft/20 pt-4">
+                      <div className="text-[9px] text-muted font-bold uppercase flex items-center gap-1.5 leading-none">
+                        <span>💡</span>
+                        <span>CANAL OPTIMIZADO CON GEMINI API</span>
+                      </div>
                     </div>
                   </div>
                 </motion.div>
@@ -1249,10 +1267,10 @@ export default function App() {
         </div>
       </main>
 
-      {/* Editorial Footer */}
-      <footer className="py-6 px-6 md:px-12 lg:px-16 border-t border-[rgba(26,26,26,0.08)] flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-[rgba(26,26,26,0.6)] bg-[#fffef2]">
-        <div className="font-serif italic text-center sm:text-left">Inspirado en la Guía de Erik Taveras de $100 PC.</div>
-        <div className="font-mono text-[10px] uppercase tracking-wider">© 2026 Guía Interactiva Home Lab • Powered by Gemini API</div>
+      {/* Footer */}
+      <footer className="py-6 px-6 md:px-12 lg:px-16 border-t border-muted-soft/30 flex flex-col sm:flex-row justify-between items-center gap-3 text-[10px] text-muted font-bold bg-canvas">
+        <div className="text-center sm:text-left uppercase font-sans">Inspirado en la guía de Erik Taveras de $100 PC.</div>
+        <div className="uppercase tracking-wider font-sans">© 2026 Guía Interactiva Home Lab • Powered by Factotum.digital</div>
       </footer>
     </div>
   );
